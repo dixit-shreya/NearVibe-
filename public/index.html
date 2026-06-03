@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0A0A0F" />
+    <title>NearVibe — Find your vibe nearby</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      =====================================================================
+      GOOGLE MAPS API KEY — REQUIRED TO SEE REAL PLACES
+      =====================================================================
+      1. Go to https://console.cloud.google.com
+      2. Create a project → Enable:
+           • Maps JavaScript API
+           • Places API (New)
+           • Geocoding API
+      3. Create an API Key under Credentials
+      4. Replace YOUR_GOOGLE_MAPS_API_KEY below with your actual key
+      5. The app works in DEMO MODE without a key — real places need one
+      =====================================================================
+    -->
+    <script
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBqn9mMMWimmzlfpkqQ_pVdI9JgFgnXJYY&libraries=places,geometry&callback=initMap"
+      async
+    ></script>
+    <script>
+      window.googleMapsReady = false;
+      window.initMap = function () {
+        window.googleMapsReady = true;
+        window.dispatchEvent(new Event("google-maps-ready"));
+      };
+    </script>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: #0A0A0F;
+        color: #F0EEF8;
+        font-family: 'DM Sans', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root { min-height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
